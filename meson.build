@@ -4489,9 +4489,10 @@ foreach target : target_dirs
         meson.current_source_dir() / icon
       ]
       if 'CONFIG_HVF' in config_target
-        entitlements = 'accel/hvf/entitlements.plist'
-        build_input += files(entitlements)
-        install_input += meson.current_source_dir() / entitlements
+        install_input += 'com.apple.security.hypervisor'
+      endif
+      if 'CONFIG_VMNET' in config_target and get_option('vmnet_entitlement').enabled()
+        install_input += 'com.apple.vm.networking'
       endif
 
       emulators += {exe['name'] : custom_target(exe['name'],

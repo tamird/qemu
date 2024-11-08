@@ -117,6 +117,8 @@ option('tpm', type : 'feature', value : 'auto',
        description: 'TPM support')
 option('valgrind', type : 'feature', value: 'auto',
        description: 'valgrind debug support for coroutine stacks')
+option('vmnet_entitlement', type: 'boolean', value: false,
+       description: 'codesign macOS entitlement for vmnet framework')
 
 # Do not enable it by default even for Mingw32, because it doesn't
 # work on Wine.
