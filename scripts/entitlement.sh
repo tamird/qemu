@@ -14,7 +14,7 @@ ICON="$3"
 ENTITLEMENT="$4"
 
 if $in_place; then
-  trap 'rm "$DST.tmp"' exit
+  trap 'rm "$DST.tmp"' EXIT
   cp -pPf "$SRC" "$DST.tmp"
   SRC="$DST.tmp"
 else
@@ -30,4 +30,4 @@ Rez -append "$ICON" -o "$SRC"
 SetFile -a C "$SRC"
 
 mv -f "$SRC" "$DST"
-trap '' exit
+trap '' EXIT
